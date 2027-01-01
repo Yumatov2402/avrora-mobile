@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avrora Mobile — База знаний и гайдов</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Анимированный фон -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <header class="header">
+    <div class="logo">
+      <img src="images/logo.svg" alt="Logo" onerror="this.style.display='none'">
+      <span>AVRORA <b>HELP</b></span>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <nav id="nav" class="nav">
+    <a href="#home" onclick="openSection('home')">Главная</a>
+    <a href="#start" onclick="openSection('start')">Старт</a>
+    <a href="#jobs" onclick="openSection('jobs')">Работы</a>
+    <a href="#factions" onclick="openSection('factions')">Фракции</a>
+    <a href="#rules" onclick="openSection('rules')">Правила</a>
+    <a href="#terms" onclick="openSection('terms')">Термины RP</a>
+    <a href="#bugs" onclick="openSection('bugs')">Баги и помощь</a>
+  </nav>
+
+  <main class="container">
+    <!-- Главный экран -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <span class="badge">ФАН-ПОРТАЛ • ГАЙДЫ И ПОМОЩЬ</span>
+        <h1>Привет 👋<br>Чем мы можем помочь?</h1>
+        <p>Ищите статьи по названию или выбирайте категории ниже. Всё, чтобы быстро освоиться на сервере Avrora Mobile.</p>
+        
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Поиск по сайту: «армия», «DM», «работа»..." oninput="filterCards()">
+        </div>
+
+        <div class="chips">
+          <button onclick="openSection('start')">🚀 Старт новичка</button>
+          <button onclick="openSection('jobs')">💼 Работы</button>
+          <button onclick="openSection('factions')">🛡 Фракции</button>
+          <button onclick="openSection('terms')">📚 Термины</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Поиск по теме</h2>
+      <div class="grid" id="cardsGrid">
+        <div class="card" data-tags="старт новичок установка персонаж" onclick="openSection('start')">
+          <div class="card-icon">🎮</div>
+          <h3>Старт новичка</h3>
+          <p>Установка игры, регистрация, создание персонажа и первые шаги на сервере.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="работы профессии такси курьер завод" onclick="openSection('jobs')">
+          <div class="card-icon">💼</div>
+          <h3>Работы</h3>
+          <p>Все профессии Avrora Mobile: где работать, сколько платят и как прокачаться.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="фракции гб правительство армия вч сми мз" onclick="openSection('factions')">
+          <div class="card-icon">🛡</div>
+          <h3>Фракции</h3>
+          <p>Городская больница, Правительство, Армия, СМИ: как вступить и что делать.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="правила санкции бан мут деморган" onclick="openSection('rules')">
+          <div class="card-icon">⚖️</div>
+          <h3>Правила и санкции</h3>
+          <p>Что запрещено, за что дают мут/бан/деморган и как не нарушать.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="термины rp ic ooc mg dm nonrp pg" onclick="openSection('terms')">
+          <div class="card-icon">📚</div>
+          <h3>Термины RP</h3>
+          <p>Словарь ролевых сокращений: IC, OOC, MG, PG, DM, NonRP и другие.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="баги помощь ошибки лаги вылет" onclick="openSection('bugs')">
+          <div class="card-icon">🐞</div>
+          <h3>Баги и помощь</h3>
+          <p>Частые ошибки, вылеты, лаги и как быстро их исправить.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Разделы (контент) -->
+    <section id="start" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>🚀 Старт новичка</h1>
+      <div class="content-box">
+        <h3>1. Как установить игру</h3>
+        <p>Скачай Avrora Mobile с официального сайта или Google Play. При первом запуске создай аккаунт.</p>
+        <h3>2. Создание персонажа</h3>
+        <p>Выбери имя и внешность. Не используй имена реальных людей или знаменитостей.</p>
+        <h3>3. Первые шаги</h3>
+        <p>Пройди обучение, возьми первую работу и осмотрись на сервере.</p>
+      </div>
+    </section>
+
+    <section id="jobs" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>💼 Работы</h1>
+      <div class="content-box">
+        <h3>Курьер</h3><p>Развоз заказов по городу. Стартовая работа, платят стабильно.</p>
+        <h3>Таксист</h3><p>Возит игроков. Нужно знание города и машина.</p>
+        <h3>Завод / Шахта</h3><p>Работа для тех, кто хочет копить капитал без риска.</p>
+      </div>
+    </section>
+
+    <section id="factions" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>🛡 Фракции</h1>
+      <div class="content-box">
+        <h3>Городская больница (ГБ)</h3><p>Лечение игроков, приём новых сотрудников, инструктажи.</p>
+        <h3>Правительство</h3><p>Законы, суды, контроль порядка, работа с жалобами.</p>
+        <h3>Армия (ВЧ)</h3><p>Устав, сборы, охрана объектов, военная подготовка.</p>
+        <h3>СМИ</h3><p>Новости, эфиры, репортажи и статьи о жизни сервера.</p>
+      </div>
+    </section>
+
+    <section id="rules" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>⚖️ Правила и санкции</h1>
+      <div class="content-box">
+        <p>Здесь собраны основные правила сервера. За нарушение — предупреждение, мут, деморган или бан.</p>
+        <h3>Запрещено</h3>
+        <p>DM, Mass DM, MG, PG, NonRP, DriveBy, оскорбления в OOC-чате, обман администрации.</p>
+      </div>
+    </section>
+
+    <section id="terms" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>📚 Термины RP</h1>
+      <div class="content-box">
+        <ul class="terms-list">
+          <li><b>RP (RolePlay)</b> — отыгрыш роли.</li>
+          <li><b>IC (In Character)</b> — информация от лица персонажа.</li>
+          <li><b>OOC (Out Of Character)</b> — информация от лица игрока.</li>
+          <li><b>MG (Meta Gaming)</b> — использование OOC-инфы в IC.</li>
+          <li><b>PG (Powergaming)</b> — преувеличение возможностей персонажа.</li>
+          <li><b>DM (DeathMatch)</b> — убийство без причины.</li>
+          <li><b>Mass DM</b> — массовые убийства.</li>
+          <li><b>DB (DriveBy)</b> — убийство из машины.</li>
+          <li><b>NonRP</b> — действия, не соответствующие логике роли.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="bugs" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>🐞 Баги и помощь</h1>
+      <div class="content-box">
+        <h3>Игра вылетает</h3><p>Очисти кэш, проверь свободное место и переустанови клиент.</p>
+        <h3>Лаги и низкий FPS</h3><p>Снизь графику в настройках, отключи лишние фоновые приложения.</p>
+        <h3>Пропал транспорт / деньги</h3><p>Напиши в поддержку в Discord с скриншотом и временем бага.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="socials">
+      <a href="https://t.me/avroragame" target="_blank">Telegram проекта</a>
+      <a href="https://t.me/yumatov2402" target="_blank">Telegram Yumatov</a>
+      <a href="https://discord.gg/avrora" target="_blank">Discord</a>
+    </div>
+    <p>© 2027 Avrora Mobile — Фан-портал и база знаний от Yumatov.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avrora Mobile — База знаний и гайдов</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Анимированный фон -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <header class="header">
+    <div class="logo">
+      <img src="images/logo.svg" alt="Logo" onerror="this.style.display='none'">
+      <span>AVRORA <b>HELP</b></span>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <nav id="nav" class="nav">
+    <a href="#home" onclick="openSection('home')">Главная</a>
+    <a href="#start" onclick="openSection('start')">Старт</a>
+    <a href="#jobs" onclick="openSection('jobs')">Работы</a>
+    <a href="#factions" onclick="openSection('factions')">Фракции</a>
+    <a href="#rules" onclick="openSection('rules')">Правила</a>
+    <a href="#terms" onclick="openSection('terms')">Термины RP</a>
+    <a href="#bugs" onclick="openSection('bugs')">Баги и помощь</a>
+  </nav>
+
+  <main class="container">
+    <!-- Главный экран -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <span class="badge">ФАН-ПОРТАЛ • ГАЙДЫ И ПОМОЩЬ</span>
+        <h1>Привет 👋<br>Чем мы можем помочь?</h1>
+        <p>Ищите статьи по названию или выбирайте категории ниже. Всё, чтобы быстро освоиться на сервере Avrora Mobile.</p>
+        
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Поиск по сайту: «армия», «DM», «работа»..." oninput="filterCards()">
+        </div>
+
+        <div class="chips">
+          <button onclick="openSection('start')">🚀 Старт новичка</button>
+          <button onclick="openSection('jobs')">💼 Работы</button>
+          <button onclick="openSection('factions')">🛡 Фракции</button>
+          <button onclick="openSection('terms')">📚 Термины</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Поиск по теме</h2>
+      <div class="grid" id="cardsGrid">
+        <div class="card" data-tags="старт новичок установка персонаж" onclick="openSection('start')">
+          <div class="card-icon">🎮</div>
+          <h3>Старт новичка</h3>
+          <p>Установка игры, регистрация, создание персонажа и первые шаги на сервере.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="работы профессии такси курьер завод" onclick="openSection('jobs')">
+          <div class="card-icon">💼</div>
+          <h3>Работы</h3>
+          <p>Все профессии Avrora Mobile: где работать, сколько платят и как прокачаться.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="фракции гб правительство армия вч сми мз" onclick="openSection('factions')">
+          <div class="card-icon">🛡</div>
+          <h3>Фракции</h3>
+          <p>Городская больница, Правительство, Армия, СМИ: как вступить и что делать.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="правила санкции бан мут деморган" onclick="openSection('rules')">
+          <div class="card-icon">⚖️</div>
+          <h3>Правила и санкции</h3>
+          <p>Что запрещено, за что дают мут/бан/деморган и как не нарушать.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="термины rp ic ooc mg dm nonrp pg" onclick="openSection('terms')">
+          <div class="card-icon">📚</div>
+          <h3>Термины RP</h3>
+          <p>Словарь ролевых сокращений: IC, OOC, MG, PG, DM, NonRP и другие.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+
+        <div class="card" data-tags="баги помощь ошибки лаги вылет" onclick="openSection('bugs')">
+          <div class="card-icon">🐞</div>
+          <h3>Баги и помощь</h3>
+          <p>Частые ошибки, вылеты, лаги и как быстро их исправить.</p>
+          <span class="card-link">Обзор →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Разделы (контент) -->
+    <section id="start" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>🚀 Старт новичка</h1>
+      <div class="content-box">
+        <h3>1. Как установить игру</h3>
+        <p>Скачай Avrora Mobile с официального сайта или Google Play. При первом запуске создай аккаунт.</p>
+        <h3>2. Создание персонажа</h3>
+        <p>Выбери имя и внешность. Не используй имена реальных людей или знаменитостей.</p>
+        <h3>3. Первые шаги</h3>
+        <p>Пройди обучение, возьми первую работу и осмотрись на сервере.</p>
+      </div>
+    </section>
+
+    <section id="jobs" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>💼 Работы</h1>
+      <div class="content-box">
+        <h3>Курьер</h3><p>Развоз заказов по городу. Стартовая работа, платят стабильно.</p>
+        <h3>Таксист</h3><p>Возит игроков. Нужно знание города и машина.</p>
+        <h3>Завод / Шахта</h3><p>Работа для тех, кто хочет копить капитал без риска.</p>
+      </div>
+    </section>
+
+    <section id="factions" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>🛡 Фракции</h1>
+      <div class="content-box">
+        <h3>Городская больница (ГБ)</h3><p>Лечение игроков, приём новых сотрудников, инструктажи.</p>
+        <h3>Правительство</h3><p>Законы, суды, контроль порядка, работа с жалобами.</p>
+        <h3>Армия (ВЧ)</h3><p>Устав, сборы, охрана объектов, военная подготовка.</p>
+        <h3>СМИ</h3><p>Новости, эфиры, репортажи и статьи о жизни сервера.</p>
+      </div>
+    </section>
+
+    <section id="rules" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>⚖️ Правила и санкции</h1>
+      <div class="content-box">
+        <p>Здесь собраны основные правила сервера. За нарушение — предупреждение, мут, деморган или бан.</p>
+        <h3>Запрещено</h3>
+        <p>DM, Mass DM, MG, PG, NonRP, DriveBy, оскорбления в OOC-чате, обман администрации.</p>
+      </div>
+    </section>
+
+    <section id="terms" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>📚 Термины RP</h1>
+      <div class="content-box">
+        <ul class="terms-list">
+          <li><b>RP (RolePlay)</b> — отыгрыш роли.</li>
+          <li><b>IC (In Character)</b> — информация от лица персонажа.</li>
+          <li><b>OOC (Out Of Character)</b> — информация от лица игрока.</li>
+          <li><b>MG (Meta Gaming)</b> — использование OOC-инфы в IC.</li>
+          <li><b>PG (Powergaming)</b> — преувеличение возможностей персонажа.</li>
+          <li><b>DM (DeathMatch)</b> — убийство без причины.</li>
+          <li><b>Mass DM</b> — массовые убийства.</li>
+          <li><b>DB (DriveBy)</b> — убийство из машины.</li>
+          <li><b>NonRP</b> — действия, не соответствующие логике роли.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="bugs" class="section">
+      <button class="back-btn" onclick="openSection('home')">← Назад</button>
+      <h1>🐞 Баги и помощь</h1>
+      <div class="content-box">
+        <h3>Игра вылетает</h3><p>Очисти кэш, проверь свободное место и переустанови клиент.</p>
+        <h3>Лаги и низкий FPS</h3><p>Снизь графику в настройках, отключи лишние фоновые приложения.</p>
+        <h3>Пропал транспорт / деньги</h3><p>Напиши в поддержку в Discord с скриншотом и временем бага.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="socials">
+      <a href="https://t.me/avroragame" target="_blank">Telegram проекта</a>
+      <a href="https://t.me/yumatov2402" target="_blank">Telegram Yumatov</a>
+      <a href="https://discord.gg/avrora" target="_blank">Discord</a>
+    </div>
+    <p>© 2027 Avrora Mobile — Фан-портал и база знаний от Yumatov.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
