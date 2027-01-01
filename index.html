@@ -22,7 +22,7 @@
   </header>
 
   <nav id="nav" class="nav">
-    <a href="#home" onclick="openSection('home')"><i class="fas fa-home"></i> Главная</a>
+    <a href="#home" onclick="openSection('home')"><i class="fas fa-house"></i> Главная</a>
     <a href="#jobs" onclick="openSection('jobs')"><i class="fas fa-briefcase"></i> Работы</a>
     <a href="#factions" onclick="openSection('factions')"><i class="fas fa-shield-halved"></i> Фракции</a>
     <a href="#gps" onclick="openSection('gps')"><i class="fas fa-location-dot"></i> GPS и места</a>
@@ -49,13 +49,13 @@
           <button onclick="openSection('factions')"><i class="fas fa-shield-halved"></i> Фракции</button>
           <button onclick="openSection('terms')"><i class="fas fa-book"></i> Термины RP</button>
           <button onclick="openSection('rules')"><i class="fas fa-scale-balanced"></i> Правила</button>
-          <button onclick="openSection('bugs')"><i class="fas fa-bug"></i> Баги и помощь</button>
+          <button onclick="openSection('bugs')"><i class="fas fa-bug"></i> Баги</button>
         </div>
       </div>
 
       <div id="searchResults" class="search-results hidden"></div>
 
-      <!-- СКАЧАТЬ ИГРУ -->
+      <!-- СКАЧАТЬ -->
       <div class="download-block">
         <div class="download-info">
           <h2><i class="fas fa-download"></i> Скачать Avrora Mobile</h2>
@@ -71,65 +71,53 @@
         </div>
       </div>
 
-      <!-- СОЦСЕТИ -->
+      <!-- СОЦСЕТИ (БЕЗ ОПИСАНИЙ) -->
       <div class="socials-block">
-        <h3>Официальные сообщества и связь</h3>
+        <h3><i class="fas fa-share-nodes"></i> Официальные сообщества и связь</h3>
         <div class="socials-grid">
           <a href="https://vk.ru/avroramobile" target="_blank" class="social-card vk">
             <i class="fab fa-vk"></i>
-            <div>
-              <b>ВКонтакте</b>
-              <span>Новости проекта</span>
-            </div>
+            <b>ВКонтакте</b>
           </a>
           <a href="https://t.me/avroragame" target="_blank" class="social-card tg">
             <i class="fab fa-telegram-plane"></i>
-            <div>
-              <b>Telegram проекта</b>
-              <span>Анонсы и чат</span>
-            </div>
+            <b>Telegram проекта</b>
           </a>
           <a href="https://discord.gg/avrora" target="_blank" class="social-card ds">
             <i class="fab fa-discord"></i>
-            <div>
-              <b>Discord</b>
-              <span>Голос и поддержка</span>
-            </div>
+            <b>Discord</b>
           </a>
           <a href="https://t.me/yumatov2402" target="_blank" class="social-card tg-personal">
             <i class="fas fa-user"></i>
-            <div>
-              <b>Telegram Yumatov</b>
-              <span>Личная связь</span>
-            </div>
+            <b>Telegram Yumatov</b>
           </a>
         </div>
       </div>
 
       <h2 class="section-title">Разделы базы знаний</h2>
       <div class="grid">
-        <div class="card" onclick="openSection('jobs')">
+        <div class="card card-jobs" onclick="openSection('jobs')">
           <div class="card-icon"><i class="fas fa-briefcase"></i></div>
           <h3>Работы и гайды</h3>
           <p>Начальные и основные работы, все этапы, зарплаты и VIP-бонусы.</p>
           <span class="card-link">Открыть <i class="fas fa-arrow-right"></i></span>
         </div>
 
-        <div class="card" onclick="openSection('factions')">
+        <div class="card card-factions" onclick="openSection('factions')">
           <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
           <h3>Фракции</h3>
           <p>Иерархия государственных структур и информация об организациях.</p>
           <span class="card-link">Открыть <i class="fas fa-arrow-right"></i></span>
         </div>
 
-        <div class="card" onclick="openSection('terms')">
+        <div class="card card-terms" onclick="openSection('terms')">
           <div class="card-icon"><i class="fas fa-book"></i></div>
           <h3>Термины RP</h3>
           <p>Полный словарь сокращений: IC, OOC, MG, PG, DM, RK, WH и другие.</p>
           <span class="card-link">Открыть <i class="fas fa-arrow-right"></i></span>
         </div>
 
-        <div class="card" onclick="openSection('rules')">
+        <div class="card card-rules" onclick="openSection('rules')">
           <div class="card-icon"><i class="fas fa-scale-balanced"></i></div>
           <h3>Правила платформы</h3>
           <p>Общие положения, аккаунты, RolePlay, чаты, администрация.</p>
@@ -172,7 +160,7 @@
       <button class="back-btn" onclick="openSection('home')"><i class="fas fa-arrow-left"></i> Назад</button>
       <h1><i class="fas fa-location-dot"></i> GPS и общественные места</h1>
       <p class="sub">Основные точки на карте, чтобы быстро найти нужное место.</p>
-      <div class="content-box" id="gpsContent"></div>
+      <div class="gps-grid" id="gpsContent"></div>
     </section>
 
     <!-- ТЕРМИНЫ -->
@@ -201,7 +189,7 @@
       <h1><i class="fas fa-bug"></i> Баги и помощь</h1>
       <p class="sub">Частые проблемы игроков, особенности аккаунта и куда обращаться за помощью.</p>
 
-      <div class="content-box" id="bugsContent"></div>
+      <div class="bugs-grid" id="bugsContent"></div>
 
       <div class="account-note">
         <h3><i class="fas fa-user-lock"></i> Особенности привязки аккаунта</h3>
@@ -209,7 +197,7 @@
       </div>
 
       <div class="tech-support-block">
-        <h3>Куда обращаться за помощью</h3>
+        <h3><i class="fas fa-headset"></i> Куда обращаться за помощью</h3>
         <p>Техническая поддержка ведётся через официальный форум и Discord-каналы.</p>
         <div class="support-buttons">
           <a href="https://forum.avrora.gg/forums/4/" target="_blank" class="btn-tech forum">
@@ -223,7 +211,7 @@
     </section>
   </main>
 
-  <!-- МОДАЛКА ФРАКЦИЙ -->
+  <!-- МОДАЛКА -->
   <div id="modal" class="modal hidden">
     <div class="modal-content">
       <span class="modal-close" onclick="closeModal()">&times;</span>
