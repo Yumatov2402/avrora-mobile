@@ -13,7 +13,7 @@ function openSection(id) {
   document.getElementById("nav").classList.remove("open");
   window.scrollTo({ top: 0, behavior: "smooth" });
 
-  if (id === "home") { setTheme("home"); }
+  if (id === "home") setTheme("home");
   else if (id === "jobs") { setTheme("jobs"); renderJobs(); }
   else if (id === "factions") { setTheme("factions"); renderFactions(); }
   else if (id === "gps") { setTheme("factions"); renderGps(); }
@@ -29,11 +29,11 @@ function renderJobs() {
 
   const card = (job, type) => `
     <div class="job-card ${type}" onclick="openJob('${job.id}', '${type}')">
-      <div class="job-icon">${job.icon}</div>
+      <div class="job-icon"><i class="${job.icon}"></i></div>
       <h3>${job.title}</h3>
       ${job.req ? `<span class="job-req">${job.req}</span>` : ""}
       <p>${job.desc}</p>
-      <span class="card-link">Этапы и зарплаты →</span>
+      <span class="card-link">Этапы и зарплаты <i class="fas fa-arrow-right"></i></span>
     </div>
   `;
 
@@ -67,9 +67,9 @@ function openJob(id, type) {
   `).join("");
 
   detail.innerHTML = `
-    <button class="back-btn" onclick="openSection('jobs')">← Все работы</button>
+    <button class="back-btn" onclick="openSection('jobs')"><i class="fas fa-arrow-left"></i> Все работы</button>
     <div class="job-header-info">
-      <div class="job-big-icon">${job.icon}</div>
+      <div class="job-big-icon"><i class="${job.icon}"></i></div>
       <div>
         <h1>${job.title}</h1>
         ${job.req ? `<span class="job-req">${job.req}</span>` : ""}
@@ -85,23 +85,40 @@ function openJob(id, type) {
 /* ФРАКЦИИ */
 function renderFactions() {
   const box = document.getElementById("factionsGrid");
-  box.innerHTML = FACTIONS_DATA.map(f => `
-    <div class="faction-card" style="${!f.available ? "opacity:0.65" : ""}">
-      <div class="card-icon">${f.icon}</div>
+  box.innerHTML = FACTIONS_DATA.map((f, i) => `
+    <div class="faction-card ${f.available ? "" : "unavailable"}">
+      <div class="card-icon"><i class="${f.icon}"></i></div>
       <h3>${f.title}</h3>
       <p>${f.desc}</p>
-      <span class="card-link" style="color:${f.available ? "#4ade80" : "#f87171"}">
+      <div class="status ${f.available ? "available" : "unavailable"}">
         ${f.available ? "Доступна" : "Недоступна"}
-      </span>
+      </div>
+      <button class="btn-info" onclick="openFactionInfo(${i})">
+        <i class="fas fa-info-circle"></i> Информация об организации
+      </button>
     </div>
   `).join("");
+}
+
+function openFactionInfo(index) {
+  const f = FACTIONS_DATA[index];
+  document.getElementById("modalTitle").textContent = f.title;
+  document.getElementById("modalText").innerHTML = `
+    <b>Иерархия:</b><br>${f.hierarchy.join(" → ")}<br><br>
+    <i class="fas fa-clock"></i> Подробная информация об организации будет добавлена в <b>феврале 2027 года</b>.
+  `;
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
 }
 
 /* GPS */
 function renderGps() {
   const box = document.getElementById("gpsContent");
   box.innerHTML = GPS_DATA.map(g => `
-    <h3>${g.title}</h3>
+    <h3><i class="fas fa-map-pin"></i> ${g.title}</h3>
     <p>${g.items.join(" • ")}</p>
   `).join("");
 }
@@ -147,7 +164,7 @@ function renderRules() {
 function renderBugs() {
   const box = document.getElementById("bugsContent");
   box.innerHTML = BUGS_DATA.map(b => `
-    <h3>${b.title}</h3>
+    <h3><i class="fas fa-exclamation-triangle"></i> ${b.title}</h3>
     <p>${b.text}</p>
   `).join("");
 }
@@ -203,3 +220,74 @@ function handleSearch(query) {
   }
   resBox.classList.remove("hidden");
 }
+
+/* ЧАСТИЦЫ */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let particlesArray = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+class Particle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = Math.random() * 0.5 - 0.25;
+    this.speedY = Math.random() * 0.5 - 0.25;
+    this.opacity = Math.random() * 0.5 + 0.2;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+  }
+  draw() {
+    ctx.fillStyle = `rgba(168, 85, 247, ${this.opacity})`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function initParticles() {
+  particlesArray = [];
+  const count = Math.min(80, window.innerWidth / 20);
+  for (let i = 0; i < count; i++) {
+    particlesArray.push(new Particle());
+  }
+}
+initParticles();
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particlesArray.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* АНИМАЦИЯ ПОЯВЛЕНИЯ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = "1";
+      entry.target.style.transform = "translateY(0)";
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".card, .job-card, .faction-card, .term-card, .stage-card").forEach(el => {
+  el.style.opacity = "0";
+  el.style.transform = "translateY(20px)";
+  el.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+  observer.observe(el);
+});

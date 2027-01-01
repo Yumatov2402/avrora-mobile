@@ -3,7 +3,7 @@ const JOBS_DATA = {
     {
       id: "zavod",
       title: "Завод энергетиков",
-      icon: "⚡",
+      icon: "fas fa-bolt",
       desc: "Производство и развоз энергетиков: от ящиков в цеху до фургонов по магазинам 24/7.",
       photos: ["zavod-1.jpg", "zavod-2.jpg", "zavod-3.jpg"],
       stages: [
@@ -15,7 +15,7 @@ const JOBS_DATA = {
     {
       id: "musor",
       title: "Переработка мусора",
-      icon: "♻️",
+      icon: "fas fa-recycle",
       desc: "Сортировка металла, электроники, пластика и стекла на конвейере и складе.",
       photos: ["musor-1.jpg", "musor-2.jpg", "musor-3.jpg"],
       stages: [
@@ -27,7 +27,7 @@ const JOBS_DATA = {
     {
       id: "fastfood",
       title: "Ресторан Fast-Food",
-      icon: "🍔",
+      icon: "fas fa-hamburger",
       desc: "Сборка заказов на кухне и доставка на мотоцикле или фирменном фургоне.",
       photos: ["fastfood-1.jpg", "fastfood-2.jpg", "fastfood-3.jpg"],
       stages: [
@@ -41,7 +41,7 @@ const JOBS_DATA = {
     {
       id: "mehanik",
       title: "Механик",
-      icon: "🔧",
+      icon: "fas fa-wrench",
       desc: "Ремонт и заправка чужого транспорта прямо на дороге.",
       photos: ["mehanik-1.jpg", "mehanik-2.jpg"],
       stages: [
@@ -51,7 +51,7 @@ const JOBS_DATA = {
     {
       id: "taxi",
       title: "Такси",
-      icon: "🚕",
+      icon: "fas fa-taxi",
       desc: "Перевозка пассажиров по GPS: от Kia Rio до премиального Lexus ES.",
       photos: ["taxi-1.jpg", "taxi-2.jpg", "taxi-3.jpg"],
       stages: [
@@ -63,7 +63,7 @@ const JOBS_DATA = {
     {
       id: "dalnoboy",
       title: "Дальнобойщик",
-      icon: "🚛",
+      icon: "fas fa-truck",
       req: "Доступен с 5 игрового уровня",
       desc: "Дальние грузоперевозки: рефрижератор, самосвал и топливная цистерна.",
       photos: ["dalnoboy-1.jpg", "dalnoboy-2.jpg", "dalnoboy-3.jpg"],
@@ -76,7 +76,7 @@ const JOBS_DATA = {
     {
       id: "electronics",
       title: "Магазин электроники",
-      icon: "💻",
+      icon: "fas fa-laptop",
       desc: "Сборка компьютеров на конвейере и доставка заказов покупателям.",
       photos: ["electronics-1.jpg", "electronics-2.jpg"],
       stages: [
@@ -86,7 +86,7 @@ const JOBS_DATA = {
     {
       id: "tourism",
       title: "Туристическое агентство",
-      icon: "✈️",
+      icon: "fas fa-plane",
       desc: "Подбор туров за стойкой, экскурсионный автобус и вертолётные туры.",
       photos: ["tourism-1.jpg", "tourism-2.jpg", "tourism-3.jpg"],
       stages: [
@@ -98,7 +98,7 @@ const JOBS_DATA = {
     {
       id: "products",
       title: "Доставщик продуктов",
-      icon: "📦",
+      icon: "fas fa-box",
       desc: "Доставка продуктов: мотоцикл, рабочий фургон и крупный грузовик.",
       photos: ["products-1.jpg", "products-2.jpg", "products-3.jpg"],
       stages: [
@@ -111,12 +111,48 @@ const JOBS_DATA = {
 };
 
 const FACTIONS_DATA = [
-  { title: "Правительство", icon: "🏛", available: true, desc: "Законы, суды, контроль порядка, работа с жалобами и госструктурами." },
-  { title: "Армия (ВЧ)", icon: "🎖", available: true, desc: "Устав, военные сборы, охрана объектов и военная подготовка." },
-  { title: "Больница (ГБ)", icon: "🏥", available: true, desc: "Лечение игроков, приём новых сотрудников, инструктажи и дежурства." },
-  { title: "СМИ", icon: "📰", available: true, desc: "Новости, эфиры, репортажи и статьи о жизни сервера." },
-  { title: "Полиция", icon: "👮", available: false, desc: "Пока недоступна для вступления на сервере." },
-  { title: "Служба безопасности (СБ)", icon: "🛡", available: false, desc: "Пока недоступна для вступления на сервере." }
+  {
+    title: "Правительство",
+    icon: "fas fa-landmark",
+    available: true,
+    desc: "Законы, суды, контроль порядка, работа с жалобами и госструктурами.",
+    hierarchy: ["Президент", "Вице-президент", "Министр", "Советник", "Стажёр"]
+  },
+  {
+    title: "Армия (ВЧ)",
+    icon: "fas fa-medal",
+    available: true,
+    desc: "Устав, военные сборы, охрана объектов и военная подготовка.",
+    hierarchy: ["Генерал", "Полковник", "Майор", "Капитан", "Лейтенант", "Рядовой"]
+  },
+  {
+    title: "Больница (ГБ)",
+    icon: "fas fa-hospital",
+    available: true,
+    desc: "Лечение игроков, приём новых сотрудников, инструктажи и дежурства.",
+    hierarchy: ["Главврач", "Заведующий отделением", "Врач", "Медсестра", "Санитар"]
+  },
+  {
+    title: "СМИ",
+    icon: "fas fa-newspaper",
+    available: true,
+    desc: "Новости, эфиры, репортажи и статьи о жизни сервера.",
+    hierarchy: ["Главный редактор", "Журналист", "Репортёр", "Стажёр"]
+  },
+  {
+    title: "Полиция",
+    icon: "fas fa-user-shield",
+    available: false,
+    desc: "Пока недоступна для вступления на сервере.",
+    hierarchy: ["Начальник", "Заместитель", "Офицер", "Сержант", "Курсант"]
+  },
+  {
+    title: "Служба безопасности (СБ)",
+    icon: "fas fa-shield-virus",
+    available: false,
+    desc: "Пока недоступна для вступления на сервере.",
+    hierarchy: ["Директор", "Зам. директора", "Оперативник", "Агент"]
+  }
 ];
 
 const GPS_DATA = [
