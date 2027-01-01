@@ -3,76 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Avrora Mobile — База знаний и гайдов</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <title>Avrora Mobile — Гайды и помощь</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="theme-home">
   <canvas id="particles"></canvas>
   <div class="bg-grid"></div>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
+  <div class="bg-glow"></div>
 
   <header class="header">
     <a href="#" class="logo" onclick="openSection('home'); return false;">
       <img src="images/logo.svg" alt="Logo" onerror="this.style.display='none'">
       <span>AVRORA <b>HELP</b></span>
     </a>
-    <div class="header-right">
-      <span class="online-pill"><i class="fas fa-circle"></i> 130+ онлайн</span>
-      <button class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
-    </div>
+    <button class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
   </header>
 
   <nav id="nav" class="nav">
     <a href="#home" onclick="openSection('home')"><i class="fas fa-home"></i> Главная</a>
     <a href="#jobs" onclick="openSection('jobs')"><i class="fas fa-briefcase"></i> Работы</a>
-    <a href="#factions" onclick="openSection('factions')"><i class="fas fa-shield-alt"></i> Фракции</a>
-    <a href="#gps" onclick="openSection('gps')"><i class="fas fa-map-marked-alt"></i> GPS и места</a>
+    <a href="#factions" onclick="openSection('factions')"><i class="fas fa-shield-halved"></i> Фракции</a>
+    <a href="#gps" onclick="openSection('gps')"><i class="fas fa-location-dot"></i> GPS и места</a>
     <a href="#terms" onclick="openSection('terms')"><i class="fas fa-book"></i> Термины RP</a>
-    <a href="#rules" onclick="openSection('rules')"><i class="fas fa-gavel"></i> Правила</a>
+    <a href="#rules" onclick="openSection('rules')"><i class="fas fa-scale-balanced"></i> Правила</a>
     <a href="#bugs" onclick="openSection('bugs')"><i class="fas fa-bug"></i> Баги и помощь</a>
   </nav>
 
   <main class="container">
+    <!-- ГЛАВНАЯ -->
     <section id="home" class="section active">
       <div class="hero">
-        <span class="badge">ФАН-ПОРТАЛ • AVRORA MOBILE • 2027</span>
-        <h1>Привет 👋<br><span class="gradient-text">Чем помочь на сервере?</span></h1>
-        <p>Полная база знаний: работы и этапы, фракции, термины RP, правила и решения багов.</p>
+        <span class="badge">ПРОЕКТ ОТ ЭНТУЗИАСТОВ • AVRORA MOBILE</span>
+        <h1>Гайды и помощь<br><span class="gradient-text">Avrora Mobile</span></h1>
+        <p>Полная база знаний по серверу: работы, фракции, термины RP, правила и решение проблем. Проект создан энтузиастами, основатель идеи и главный редактор — <b>Yumatov</b>.</p>
 
         <div class="search-wrap">
           <input type="text" id="globalSearch" placeholder="Поиск: «дальнобойщик», «DM», «завод»..." oninput="handleSearch(this.value)">
-          <span class="search-icon"><i class="fas fa-search"></i></span>
+          <span class="search-icon"><i class="fas fa-magnifying-glass"></i></span>
         </div>
 
         <div class="chips">
           <button onclick="openSection('jobs')"><i class="fas fa-briefcase"></i> Работы</button>
-          <button onclick="openSection('factions')"><i class="fas fa-shield-alt"></i> Фракции</button>
+          <button onclick="openSection('factions')"><i class="fas fa-shield-halved"></i> Фракции</button>
           <button onclick="openSection('terms')"><i class="fas fa-book"></i> Термины RP</button>
-          <button onclick="openSection('rules')"><i class="fas fa-gavel"></i> Правила</button>
-          <button onclick="openSection('bugs')"><i class="fas fa-bug"></i> Баги</button>
+          <button onclick="openSection('rules')"><i class="fas fa-scale-balanced"></i> Правила</button>
+          <button onclick="openSection('bugs')"><i class="fas fa-bug"></i> Баги и помощь</button>
         </div>
       </div>
 
       <div id="searchResults" class="search-results hidden"></div>
 
-      <!-- Скачать игру -->
+      <!-- СКАЧАТЬ ИГРУ -->
       <div class="download-block">
         <div class="download-info">
           <h2><i class="fas fa-download"></i> Скачать Avrora Mobile</h2>
           <p>Бесплатная RP-игра в большом русском городе. Новогоднее обновление уже доступно!</p>
         </div>
         <div class="download-actions">
-          <a href="https://www.rustore.ru/catalog/app/com.avrora.mobile" target="_blank" class="btn-download">
-            <i class="fas fa-store"></i> Скачать в RuStore
+          <a href="https://www.rustore.ru/catalog/app/com.avrora.mobile" target="_blank" class="btn-store rustore">
+            <i class="fas fa-store"></i> RuStore
           </a>
-          <div class="social-buttons">
-            <a href="https://t.me/avroragame" target="_blank" class="social-btn tg"><i class="fab fa-telegram-plane"></i></a>
-            <a href="https://vk.ru/avroramobile" target="_blank" class="social-btn vk"><i class="fab fa-vk"></i></a>
-            <a href="https://discord.gg/avrora" target="_blank" class="social-btn ds"><i class="fab fa-discord"></i></a>
-          </div>
+          <a href="https://play.google.com/store/apps/details?id=com.avrora.mobile" target="_blank" class="btn-store google">
+            <i class="fab fa-google-play"></i> Google Play
+          </a>
+        </div>
+      </div>
+
+      <!-- СОЦСЕТИ -->
+      <div class="socials-block">
+        <h3>Официальные сообщества и связь</h3>
+        <div class="socials-grid">
+          <a href="https://vk.ru/avroramobile" target="_blank" class="social-card vk">
+            <i class="fab fa-vk"></i>
+            <div>
+              <b>ВКонтакте</b>
+              <span>Новости проекта</span>
+            </div>
+          </a>
+          <a href="https://t.me/avroragame" target="_blank" class="social-card tg">
+            <i class="fab fa-telegram-plane"></i>
+            <div>
+              <b>Telegram проекта</b>
+              <span>Анонсы и чат</span>
+            </div>
+          </a>
+          <a href="https://discord.gg/avrora" target="_blank" class="social-card ds">
+            <i class="fab fa-discord"></i>
+            <div>
+              <b>Discord</b>
+              <span>Голос и поддержка</span>
+            </div>
+          </a>
+          <a href="https://t.me/yumatov2402" target="_blank" class="social-card tg-personal">
+            <i class="fas fa-user"></i>
+            <div>
+              <b>Telegram Yumatov</b>
+              <span>Личная связь</span>
+            </div>
+          </a>
         </div>
       </div>
 
@@ -81,14 +111,14 @@
         <div class="card" onclick="openSection('jobs')">
           <div class="card-icon"><i class="fas fa-briefcase"></i></div>
           <h3>Работы и гайды</h3>
-          <p>Начальные и основные работы, 3 этапа, зарплаты, VIP-бонусы и прогресс открытия.</p>
+          <p>Начальные и основные работы, все этапы, зарплаты и VIP-бонусы.</p>
           <span class="card-link">Открыть <i class="fas fa-arrow-right"></i></span>
         </div>
 
         <div class="card" onclick="openSection('factions')">
-          <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
           <h3>Фракции</h3>
-          <p>Правительство, Армия, Больница, СМИ. Иерархия и описания организаций.</p>
+          <p>Иерархия государственных структур и информация об организациях.</p>
           <span class="card-link">Открыть <i class="fas fa-arrow-right"></i></span>
         </div>
 
@@ -100,7 +130,7 @@
         </div>
 
         <div class="card" onclick="openSection('rules')">
-          <div class="card-icon"><i class="fas fa-gavel"></i></div>
+          <div class="card-icon"><i class="fas fa-scale-balanced"></i></div>
           <h3>Правила платформы</h3>
           <p>Общие положения, аккаунты, RolePlay, чаты, администрация.</p>
           <span class="card-link">Открыть <i class="fas fa-arrow-right"></i></span>
@@ -112,11 +142,11 @@
     <section id="jobs" class="section">
       <button class="back-btn" onclick="openSection('home')"><i class="fas fa-arrow-left"></i> Назад</button>
       <h1><i class="fas fa-briefcase"></i> Работы</h1>
-      <p class="sub">Работы делятся на <b>начальные</b> (доступны сразу) и <b>основные</b> (нужен транспорт, прогресс или уровень — Дальнобойщик с 5 уровня). VIP даёт +20% к зарплате.</p>
+      <p class="sub">Работы делятся на <b>начальные</b> (доступны сразу новичкам) и <b>основные</b> (нужен транспорт, прокачка или уровень — Дальнобойщик с 5 уровня). VIP даёт +20% к зарплате.</p>
 
       <div class="cat-header starter-header">
         <h2><i class="fas fa-seedling"></i> Начальные работы</h2>
-        <p>Для старта без транспорта и уровня. Простые задания, постепенное открытие этапов.</p>
+        <p>Для старта без транспорта и уровня. Простые задания с постепенным открытием этапов.</p>
       </div>
       <div class="grid" id="starterJobs"></div>
 
@@ -132,15 +162,15 @@
     <!-- ФРАКЦИИ -->
     <section id="factions" class="section">
       <button class="back-btn" onclick="openSection('home')"><i class="fas fa-arrow-left"></i> Назад</button>
-      <h1><i class="fas fa-shield-alt"></i> Фракции</h1>
-      <p class="sub">Государственные структуры сервера. Вступить можно через собеседование у лидера или зама.</p>
+      <h1><i class="fas fa-shield-halved"></i> Фракции</h1>
+      <p class="sub">Государственные структуры сервера в порядке иерархии. Вступить можно через собеседование у лидера или заместителя.</p>
       <div class="grid" id="factionsGrid"></div>
     </section>
 
     <!-- GPS -->
     <section id="gps" class="section">
       <button class="back-btn" onclick="openSection('home')"><i class="fas fa-arrow-left"></i> Назад</button>
-      <h1><i class="fas fa-map-marked-alt"></i> GPS и общественные места</h1>
+      <h1><i class="fas fa-location-dot"></i> GPS и общественные места</h1>
       <p class="sub">Основные точки на карте, чтобы быстро найти нужное место.</p>
       <div class="content-box" id="gpsContent"></div>
     </section>
@@ -152,7 +182,7 @@
       <p class="sub">Полный словарь ролевых сокращений. Незнание терминов не освобождает от ответственности.</p>
       <div class="search-wrap">
         <input type="text" id="termsSearch" placeholder="Поиск термина: DM, RK, AFK..." oninput="filterTerms(this.value)">
-        <span class="search-icon"><i class="fas fa-search"></i></span>
+        <span class="search-icon"><i class="fas fa-magnifying-glass"></i></span>
       </div>
       <div class="terms-grid" id="termsContent"></div>
     </section>
@@ -160,7 +190,7 @@
     <!-- ПРАВИЛА -->
     <section id="rules" class="section">
       <button class="back-btn" onclick="openSection('home')"><i class="fas fa-arrow-left"></i> Назад</button>
-      <h1><i class="fas fa-gavel"></i> Правила платформы</h1>
+      <h1><i class="fas fa-scale-balanced"></i> Правила платформы</h1>
       <p class="sub">Автор темы: Vito Hatred. Незнание правил не освобождает от ответственности.</p>
       <div id="rulesContent"></div>
     </section>
@@ -169,32 +199,47 @@
     <section id="bugs" class="section">
       <button class="back-btn" onclick="openSection('home')"><i class="fas fa-arrow-left"></i> Назад</button>
       <h1><i class="fas fa-bug"></i> Баги и помощь</h1>
-      <p class="sub">Частые проблемы игроков и способы их решения.</p>
+      <p class="sub">Частые проблемы игроков, особенности аккаунта и куда обращаться за помощью.</p>
+
       <div class="content-box" id="bugsContent"></div>
+
+      <div class="account-note">
+        <h3><i class="fas fa-user-lock"></i> Особенности привязки аккаунта</h3>
+        <p>На платформе нет классических паролей от игрового аккаунта — вход и привязка осуществляются только через <b>Google</b> и <b>VK</b>. Доступ к персонажу на сервере сохраняется за привязанным аккаунтом.</p>
+      </div>
+
       <div class="tech-support-block">
-        <a href="https://forum.avrora.gg/forums/4/" target="_blank" class="btn-tech">
-          <i class="fas fa-life-ring"></i> Технический раздел форума
-        </a>
+        <h3>Куда обращаться за помощью</h3>
+        <p>Техническая поддержка ведётся через официальный форум и Discord-каналы.</p>
+        <div class="support-buttons">
+          <a href="https://forum.avrora.gg/forums/4/" target="_blank" class="btn-tech forum">
+            <i class="fas fa-life-ring"></i> Технический раздел форума
+          </a>
+          <a href="https://discord.gg/avrora" target="_blank" class="btn-tech discord">
+            <i class="fab fa-discord"></i> Discord-поддержка
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- МОДАЛЬНОЕ ОКНО -->
+  <!-- МОДАЛКА ФРАКЦИЙ -->
   <div id="modal" class="modal hidden">
     <div class="modal-content">
       <span class="modal-close" onclick="closeModal()">&times;</span>
       <h2 id="modalTitle"></h2>
-      <p id="modalText"></p>
+      <div id="modalText"></div>
     </div>
   </div>
 
   <footer class="footer">
     <div class="socials">
-      <a href="https://t.me/avroragame" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram проекта</a>
       <a href="https://vk.ru/avroramobile" target="_blank"><i class="fab fa-vk"></i> ВКонтакте</a>
+      <a href="https://t.me/avroragame" target="_blank"><i class="fab fa-telegram-plane"></i> Telegram проекта</a>
       <a href="https://discord.gg/avrora" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+      <a href="https://t.me/yumatov2402" target="_blank"><i class="fas fa-user"></i> TG Yumatov</a>
     </div>
-    <p>© 2027 Avrora Mobile — фан-портал и база знаний от Yumatov.</p>
+    <p>© 2027 Avrora Mobile — фан-портал и база знаний. Проект энтузиастов, основатель идеи — Yumatov.</p>
   </footer>
 
   <script src="data.js"></script>

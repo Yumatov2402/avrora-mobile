@@ -2,10 +2,6 @@ function toggleMenu() {
   document.getElementById("nav").classList.toggle("open");
 }
 
-function setTheme(theme) {
-  document.body.className = "theme-" + theme;
-}
-
 function openSection(id) {
   document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
   const el = document.getElementById(id);
@@ -13,13 +9,12 @@ function openSection(id) {
   document.getElementById("nav").classList.remove("open");
   window.scrollTo({ top: 0, behavior: "smooth" });
 
-  if (id === "home") setTheme("home");
-  else if (id === "jobs") { setTheme("jobs"); renderJobs(); }
-  else if (id === "factions") { setTheme("factions"); renderFactions(); }
-  else if (id === "gps") { setTheme("factions"); renderGps(); }
-  else if (id === "terms") { setTheme("terms"); renderTerms(); }
-  else if (id === "rules") { setTheme("rules"); renderRules(); }
-  else if (id === "bugs") { setTheme("bugs"); renderBugs(); }
+  if (id === "jobs") renderJobs();
+  else if (id === "factions") renderFactions();
+  else if (id === "gps") renderGps();
+  else if (id === "terms") renderTerms();
+  else if (id === "rules") renderRules();
+  else if (id === "bugs") renderBugs();
 }
 
 /* РАБОТЫ */
@@ -45,7 +40,6 @@ function openJob(id, type) {
   const job = JOBS_DATA[type].find(j => j.id === id);
   if (!job) return;
 
-  setTheme(type === "starter" ? "starter" : "main");
   document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
   const detail = document.getElementById("jobDetail");
   detail.classList.add("active");
@@ -60,8 +54,6 @@ function openJob(id, type) {
         <span class="stage-name">${st.name}${st.car ? " • " + st.car : ""}</span>
         <span class="stage-pay">${st.pay.toLocaleString("ru-RU")} ₽ <small>VIP ${st.vip.toLocaleString("ru-RU")} ₽</small></span>
       </div>
-      ${st.progress ? `<div class="stage-progress">До следующего этапа: ${st.progress} ₽</div>` : ""}
-      ${st.locked ? `<div class="stage-locked">Недоступен до открытия</div>` : ""}
       <p>${st.text}</p>
     </div>
   `).join("");
@@ -88,13 +80,14 @@ function renderFactions() {
   box.innerHTML = FACTIONS_DATA.map((f, i) => `
     <div class="faction-card ${f.available ? "" : "unavailable"}">
       <div class="card-icon"><i class="${f.icon}"></i></div>
+      <span class="faction-rank">Место в иерархии: ${f.rank}</span>
       <h3>${f.title}</h3>
       <p>${f.desc}</p>
-      <div class="status ${f.available ? "available" : "unavailable"}">
-        ${f.available ? "Доступна" : "Недоступна"}
+      <div class="faction-status ${f.available ? "available" : "unavailable"}">
+        ${f.available ? "Доступна для вступления" : "Пока недоступна"}
       </div>
       <button class="btn-info" onclick="openFactionInfo(${i})">
-        <i class="fas fa-info-circle"></i> Информация об организации
+        <i class="fas fa-circle-info"></i> Информация об организации
       </button>
     </div>
   `).join("");
@@ -104,8 +97,8 @@ function openFactionInfo(index) {
   const f = FACTIONS_DATA[index];
   document.getElementById("modalTitle").textContent = f.title;
   document.getElementById("modalText").innerHTML = `
-    <b>Иерархия:</b><br>${f.hierarchy.join(" → ")}<br><br>
-    <i class="fas fa-clock"></i> Подробная информация об организации будет добавлена в <b>феврале 2027 года</b>.
+    <p><b>Иерархия должностей:</b><br>${f.hierarchy.join(" → ")}</p>
+    <p style="margin-top:10px;">Подробное описание, обязанности и регламент организации будут добавлены в <b>феврале 2027 года</b>.</p>
   `;
   document.getElementById("modal").classList.remove("hidden");
 }
@@ -118,7 +111,7 @@ function closeModal() {
 function renderGps() {
   const box = document.getElementById("gpsContent");
   box.innerHTML = GPS_DATA.map(g => `
-    <h3><i class="fas fa-map-pin"></i> ${g.title}</h3>
+    <h3><i class="fas fa-location-dot"></i> ${g.title}</h3>
     <p>${g.items.join(" • ")}</p>
   `).join("");
 }
@@ -164,12 +157,12 @@ function renderRules() {
 function renderBugs() {
   const box = document.getElementById("bugsContent");
   box.innerHTML = BUGS_DATA.map(b => `
-    <h3><i class="fas fa-exclamation-triangle"></i> ${b.title}</h3>
+    <h3><i class="fas fa-triangle-exclamation"></i> ${b.title}</h3>
     <p>${b.text}</p>
   `).join("");
 }
 
-/* ГЛОБАЛЬНЫЙ ПОИСК */
+/* ПОИСК */
 function handleSearch(query) {
   const q = query.trim().toLowerCase();
   const resBox = document.getElementById("searchResults");
@@ -224,7 +217,7 @@ function handleSearch(query) {
 /* ЧАСТИЦЫ */
 const canvas = document.getElementById("particles");
 const ctx = canvas.getContext("2d");
-let particlesArray = [];
+let particles = [];
 
 function resizeCanvas() {
   canvas.width = window.innerWidth;
@@ -233,61 +226,34 @@ function resizeCanvas() {
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 
-class Particle {
-  constructor() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.size = Math.random() * 2 + 0.5;
-    this.speedX = Math.random() * 0.5 - 0.25;
-    this.speedY = Math.random() * 0.5 - 0.25;
-    this.opacity = Math.random() * 0.5 + 0.2;
-  }
-  update() {
-    this.x += this.speedX;
-    this.y += this.speedY;
-    if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-    if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-  }
-  draw() {
-    ctx.fillStyle = `rgba(168, 85, 247, ${this.opacity})`;
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fill();
-  }
-}
-
 function initParticles() {
-  particlesArray = [];
-  const count = Math.min(80, window.innerWidth / 20);
+  particles = [];
+  const count = Math.min(55, Math.floor(window.innerWidth / 24));
   for (let i = 0; i < count; i++) {
-    particlesArray.push(new Particle());
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.6 + 0.4,
+      dx: (Math.random() - 0.5) * 0.35,
+      dy: (Math.random() - 0.5) * 0.35,
+      a: Math.random() * 0.4 + 0.15
+    });
   }
 }
 initParticles();
 
 function animateParticles() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particlesArray.forEach(p => {
-    p.update();
-    p.draw();
+  particles.forEach(p => {
+    p.x += p.dx;
+    p.y += p.dy;
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    ctx.fillStyle = `rgba(139, 92, 246, ${p.a})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
   });
   requestAnimationFrame(animateParticles);
 }
 animateParticles();
-
-/* АНИМАЦИЯ ПОЯВЛЕНИЯ */
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = "1";
-      entry.target.style.transform = "translateY(0)";
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll(".card, .job-card, .faction-card, .term-card, .stage-card").forEach(el => {
-  el.style.opacity = "0";
-  el.style.transform = "translateY(20px)";
-  el.style.transition = "opacity 0.5s ease, transform 0.5s ease";
-  observer.observe(el);
-});
